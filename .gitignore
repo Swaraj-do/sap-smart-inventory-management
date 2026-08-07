@@ -1,0 +1,25 @@
+# SAP Eclipse ADT & abapGit
+.project
+.classpath
+.settings/
+*.abapGit.xml
+.abapgit.xml
+
+# IDEs & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs & Temporary Files
+*.log
+tmp/
+temp/
+*.tmp
