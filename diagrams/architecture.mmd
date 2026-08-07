@@ -1,0 +1,52 @@
+graph TB
+    subgraph Presentation_Layer["Presentation Layer (SAP Fiori)"]
+        UI["SAP Fiori Elements App<br/>(List Report & Object Page)"]
+        FLP["SAP Fiori Launchpad"]
+    end
+
+    subgraph Service_Exposure_Layer["Service Exposure Layer"]
+        SB["Service Binding<br/>(ZUI_SMART_INVENTORY_O4 - OData V4)"]
+        SD["Service Definition<br/>(ZUI_SMART_INVENTORY)"]
+    end
+
+    subgraph Projection_Layer["Projection / Consumption Layer"]
+        ZC_PROD["Consumption View: Product<br/>(ZC_Product_TP)"]
+        ZC_STOCK["Consumption View: Stock Movement<br/>(ZC_StockMovement_TP)"]
+        MDE["Metadata Extensions<br/>(@UI Annotations)"]
+    end
+
+    subgraph Business_Object_Layer["Business Object Layer (RAP Engine)"]
+        ZI_PROD["Root Entity: Product<br/>(ZI_Product_TP)"]
+        ZI_STOCK["Child Entity: Stock Movement<br/>(ZI_StockMovement_TP)"]
+        BDEF["Behavior Definition<br/>(Managed with Draft)"]
+        BIMPL["Behavior Implementation Class<br/>(BP_ZI_PRODUCT_TP)"]
+        VAL["Validations<br/>(Stock Check, Min Threshold)"]
+        DET["Determinations<br/>(Stock Recalculation, Status)"]
+        ACT["Actions<br/>(reorderStock)"]
+    end
+
+    subgraph Database_Layer["Database Layer (SAP S/4HANA / SAP HANA)"]
+        TBL_PROD[("ZINT_PRODUCT Table")]
+        TBL_STOCK[("ZINT_STOCKMVT Table")]
+        DRAFT_PROD[("ZINT_PROD_D Draft Table")]
+        DRAFT_STOCK[("ZINT_STKMVT_D Draft Table")]
+    end
+
+    UI --> FLP
+    UI -->|HTTPS / JSON| SB
+    SB --> SD
+    SD --> ZC_PROD
+    SD --> ZC_STOCK
+    ZC_PROD --> MDE
+    ZC_PROD --> ZI_PROD
+    ZC_STOCK --> ZI_STOCK
+    ZI_PROD --> BDEF
+    ZI_STOCK --> BDEF
+    BDEF --> BIMPL
+    BIMPL --> VAL
+    BIMPL --> DET
+    BIMPL --> ACT
+    ZI_PROD --> TBL_PROD
+    ZI_STOCK --> TBL_STOCK
+    BDEF --> DRAFT_PROD
+    BDEF --> DRAFT_STOCK

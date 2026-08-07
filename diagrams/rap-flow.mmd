@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    actor User as Warehouse Manager
+    participant Fiori as SAP Fiori UI (List Report)
+    participant GW as SAP Gateway (OData V4)
+    participant RAP as RAP Engine & BDEF
+    participant ABAP as ABAP Handler (BP_ZI_PRODUCT_TP)
+    participant DB as SAP HANA Database
+
+    User->>Fiori: Click "Create Goods Movement" (Quantity: +50)
+    Fiori->>GW: POST /StockMovement (Draft Mode)
+    GW->>RAP: Process Entity Manipulation Language (EML)
+    RAP->>ABAP: Trigger Validation (validateQuantity)
+    ABAP-->>RAP: Validation OK
+    RAP->>DB: Save Draft to ZINT_STKMVT_D
+
+    User->>Fiori: Click "Save / Activate Draft"
+    Fiori->>GW: POST /Product(UUID)/SAP__self.activate
+    GW->>RAP: Execute Draft Activation Sequence
+    RAP->>ABAP: Determination (calculateCurrentStock)
+    Note over ABAP: Recalculate Product.CurrentStock = CurrentStock + 50
+    RAP->>ABAP: Determination (setStatus)
+    Note over ABAP: Update StockStatus = 'OK' (CurrentStock >= MinimumStock)
+    RAP->>ABAP: Validation (validateMinimumStock)
+    ABAP-->>RAP: All checks passed successfully
+    RAP->>DB: Commit Work to Active Tables (ZINT_PRODUCT & ZINT_STOCKMVT)
+    RAP->>DB: Clear Draft Tables (ZINT_PROD_D & ZINT_STKMVT_D)
+    DB-->>RAP: Transaction Committed (HTTP 200/201)
+    RAP-->>GW: OData Payload Response
+    GW-->>Fiori: Return Active Product & Stock Movement JSON
+    Fiori-->>User: Display Success Toast & Updated Stock Balance

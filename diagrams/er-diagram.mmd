@@ -1,0 +1,35 @@
+erDiagram
+    PRODUCT ||--o{ STOCK_MOVEMENT : "has many"
+
+    PRODUCT {
+        uuid ProductUUID PK "sysuuid_x16"
+        string ProductID UK "abap.char(10)"
+        string ProductName "abap.char(40)"
+        string Category "abap.char(20)"
+        decimal UnitPrice "abap.curr(15,2)"
+        string CurrencyCode "abap.cuky(5)"
+        integer CurrentStock "abap.int4"
+        integer MinimumStock "abap.int4"
+        string StockStatus "abap.char(1)"
+        string CreatedBy "abap.char(12)"
+        timestamp CreatedAt "timestamplong"
+        string LastChangedBy "abap.char(12)"
+        timestamp LastChangedAt "timestamplong"
+        timestamp LocalLastChangedAt "timestamplong"
+    }
+
+    STOCK_MOVEMENT {
+        uuid MovementUUID PK "sysuuid_x16"
+        uuid ParentUUID FK "sysuuid_x16"
+        string MovementID UK "abap.char(10)"
+        string ProductID "abap.char(10)"
+        string MovementType "abap.char(2)"
+        integer Quantity "abap.int4"
+        dats MovementDate "abap.dats"
+        string Remarks "abap.char(100)"
+        string CreatedBy "abap.char(12)"
+        timestamp CreatedAt "timestamplong"
+        string LastChangedBy "abap.char(12)"
+        timestamp LastChangedAt "timestamplong"
+        timestamp LocalLastChangedAt "timestamplong"
+    }
