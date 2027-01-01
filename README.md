@@ -223,19 +223,7 @@ sap-smart-inventory-management/
 
 ---
 
-## 🎯 Learning Outcomes & Interview Tips
 
-This repository serves as a practical demonstration of modern S/4HANA ABAP skills:
-
-| Interview Domain | Key Talking Points from This Project |
-| :--- | :--- |
-| **RAP BO Architecture** | Managed RAP scenario choice; composition lifecycle management; transactional draft handling (`WITH DRAFT`). |
-| **EML & Business Logic** | Using Entity Manipulation Language (`READ ENTITIES`, `MODIFY ENTITIES`) in ABAP handler classes instead of direct SQL statements. |
-| **Determinations vs. Validations** | Determinations modify data fields (`calculateCurrentStock`, `setStatus`), whereas Validations verify state (`validateMinimumStock`, `validateQuantity`) during `PREPARE` and `SAVE`. |
-| **OData V4 & Fiori Elements** | Annotation-driven UI generation via Metadata Extensions (`.asddm`); OData V4 draft activation protocol. |
-| **Clean Core Compliance** | Zero modification of standard SAP tables; encapsulation within custom package `ZSMART_INVENTORY`. |
-
----
 
 ## 📜 License
 
